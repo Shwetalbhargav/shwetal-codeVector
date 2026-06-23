@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product Browser</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <h1>Product Browser</h1>
+          <p>Fast cursor pagination over 200,000 products.</p>
+        </div>
+        <div class="controls">
+          <select id="category">
+            <option value="">All categories</option>
+          </select>
+          <select id="limit">
+            <option value="25">25</option>
+            <option value="50" selected>50</option>
+            <option value="100">100</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Created</th>
+              <th>ID</th>
+            </tr>
+          </thead>
+          <tbody id="products"></tbody>
+        </table>
+        <div id="empty" class="empty" hidden>No products found.</div>
+      </section>
+
+      <footer class="footer">
+        <button id="reset" type="button">Refresh snapshot</button>
+        <button id="next" type="button">Next page</button>
+      </footer>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

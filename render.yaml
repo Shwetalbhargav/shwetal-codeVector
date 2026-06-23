@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: codevector-product-browser
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_NAME
+        value: CodeVector Product Browser
+      - key: PAGE_SIZE_DEFAULT
+        value: 50
+      - key: PAGE_SIZE_MAX
+        value: 100
